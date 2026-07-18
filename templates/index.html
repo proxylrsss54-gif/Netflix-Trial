@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Remix — Netflix Trial Sender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="bg-animation">
+        <div class="gradient-1"></div>
+        <div class="gradient-2"></div>
+        <div class="gradient-3"></div>
+        <div class="noise"></div>
+        <div class="scanlines"></div>
+    </div>
+
+    <div class="container">
+
+        <div class="glass-card">
+
+            <!-- Header -->
+            <div class="header">
+                <div class="header-meta">
+                    <div class="badge">v0.1 beta</div>
+                    <div class="status-badge"><span class="status-dot"></span>ONLINE</div>
+                </div>
+                <div class="banner">
+                    <pre data-text=" ██████╗ ███████╗███╗   ███╗██╗██╗  ██╗&#10; ██╔══██╗██╔════╝████╗ ████║██║╚██╗██╔╝&#10; ██████╔╝█████╗  ██╔████╔██║██║ ╚███╔╝ &#10; ██╔══██╗██╔══╝  ██║╚██╔╝██║██║ ██╔██╗ &#10; ██║  ██║███████╗██║ ╚═╝ ██║██║██╔╝ ██╗&#10; ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝╚═╝╚═╝  ╚═╝">
+ ██████╗ ███████╗███╗   ███╗██╗██╗  ██╗
+ ██╔══██╗██╔════╝████╗ ████║██║╚██╗██╔╝
+ ██████╔╝█████╗  ██╔████╔██║██║ ╚███╔╝ 
+ ██╔══██╗██╔══╝  ██║╚██╔╝██║██║ ██╔██╗ 
+ ██║  ██║███████╗██║ ╚═╝ ██║██║██╔╝ ██╗
+ ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝╚═╝╚═╝  ╚═╝</pre>
+                </div>
+                <p class="subtitle">30-Day Trial Offer Sender &nbsp;·&nbsp; Team Remix</p>
+            </div>
+
+            <!-- Divider -->
+            <div class="divider"></div>
+
+            <!-- Input section -->
+            <div class="input-section">
+                <label class="input-label">TARGET EMAIL</label>
+                <div class="input-row">
+                    <input type="email" id="email" placeholder="you@example.com" autocomplete="off" spellcheck="false">
+                    <button id="sendBtn">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">SEND</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Terminal output -->
+            <div class="terminal" id="terminal" style="display:none;">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="terminal-title">remix_sender.py</span>
+                </div>
+                <div class="terminal-body" id="terminalBody"></div>
+            </div>
+
+            <!-- Result -->
+            <div id="result" style="display:none;"></div>
+
+            <!-- Help Section -->
+            <div class="help-section">
+                <button id="helpToggle" class="help-toggle">
+                    <span class="help-icon">?</span> How to claim this offer
+                </button>
+                <div id="helpContent" style="display:none;" class="help-content">
+                    <ol>
+                        <li><strong>Check your email</strong> — you'll receive a confirmation from Netflix.</li>
+                        <li><strong>Click the link</strong> inside to start your trial.</li>
+                        <li><strong>Create or log in</strong> — enter payment details, you won't be charged until trial ends.</li>
+                        <li><strong>Enjoy Netflix!</strong> 30 days of full access.</li>
+                        <li><strong>Cancel anytime</strong> — cancel before 30 days to avoid charges.</li>
+                    </ol>
+                    <p class="help-note">⚠️ Use a fresh email if you've already used a trial before.</p>
+                    <p class="help-note">💡 Check spam if you don't see the email.</p>
+                </div>
+            </div>
+
+            <!-- Music Player -->
+            <div class="music-player">
+                <div class="player-inner">
+                    <button id="playBtn" class="play-btn" title="Play / Pause">▶</button>
+                    <div class="player-track">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                            <span class="track-name" style="margin-bottom:0;">Background Music</span>
+                            <div class="waveform" id="waveform">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                            </div>
+                        </div>
+
+                        <div class="progress-row">
+                            <span class="time" id="currentTime">0:00</span>
+                            <input type="range" class="progress-bar" id="progressBar" min="0" max="100" value="0">
+                            <span class="time" id="durationTime">0:00</span>
+                        </div>
+                    </div>
+                    <div class="vol-row">
+                        <span class="vol-icon">🔊</span>
+                        <input type="range" class="volume-bar" id="volumeBar" min="0" max="1" step="0.01" value="0.7">
+                    </div>
+                    <audio id="bgMusic" loop>
+                        <source src="/static/background.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <span>⚡ Remix UI v2.0</span>
+            <span class="sep">·</span>
+            <span>Made with 🔥 by Team Remix</span>
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
